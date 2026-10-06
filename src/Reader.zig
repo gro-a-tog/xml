@@ -521,7 +521,7 @@ inline fn utf16BytesLiteral(comptime endian: std.builtin.Endian, comptime utf8: 
 }
 
 test "streaming with extremely long element name" {
-    const name = "a" ** 65536;
+    const name: *const [65536]u8 = &@splat('a');
     var bytes: std.Io.Reader = .fixed("<" ++ name ++ "/>");
     var streaming_reader: xml.Reader.Streaming = .init(std.testing.allocator, &bytes, .{});
     defer streaming_reader.deinit();

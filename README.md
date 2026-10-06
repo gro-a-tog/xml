@@ -1,5 +1,9 @@
 # zig-xml
 
+This is a fork of [zig-xml](https://github.com/ianprime0509/zig-xml) whose `zig-master` branch
+builds with Zig master (tested with 0.18.0-dev.35+5e754304d). It starts from b97f2ab, the
+commit svg2tvg depends on, and changes only what Zig master breaks.
+
 zig-xml is an XML library for Zig, currently supporting Zig 0.15.0 and the
 latest master at the time of writing.
 

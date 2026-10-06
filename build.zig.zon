@@ -1,8 +1,8 @@
 .{
     .name = .xml,
     .version = "0.2.0",
-    .fingerprint = 0x31f4d863dfcf3665, // Changing this has security and trust implications.
-    .minimum_zig_version = "0.15.1",
+    .fingerprint = 0x31f4d8637cdea771, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.18.0-dev.35+5e754304d",
     .paths = .{
         "src",
         "LICENSE",
