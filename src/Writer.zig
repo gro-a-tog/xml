@@ -21,11 +21,11 @@ state: State,
 /// Each element start node appends the name of the element to this buffer, and
 /// the element name is followed by any namespace prefixes and URIs declared on
 /// the element so they can be referenced by `ns_prefixes`.
-strings: std.ArrayListUnmanaged(u8),
+strings: std.ArrayList(u8),
 /// The start indexes of the element names in `strings`.
-element_names: std.ArrayListUnmanaged(StringIndex),
+element_names: std.ArrayList(StringIndex),
 /// The namespace prefixes declared by the current nesting context of elements.
-ns_prefixes: std.ArrayListUnmanaged(std.AutoArrayHashMapUnmanaged(StringIndex, StringIndex)),
+ns_prefixes: std.ArrayList(std.AutoArrayHashMapUnmanaged(StringIndex, StringIndex)),
 /// Pending namespace prefixes to be declared on the next element start.
 pending_ns: std.AutoArrayHashMapUnmanaged(StringIndex, StringIndex),
 /// A counter for the next generated `ns123` namespace prefix to be used.
