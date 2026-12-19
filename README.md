@@ -1,8 +1,14 @@
 # zig-xml
 
-This is a fork of [zig-xml](https://github.com/ianprime0509/zig-xml) whose `zig-master` branch
-builds with Zig master (tested with 0.18.0-dev.35+5e754304d). It starts from b97f2ab, the
-commit svg2tvg depends on, and changes only what Zig master breaks.
+This is a fork of [zig-xml](https://github.com/ianprime0509/zig-xml) that
+builds with Zig master, for the
+[svg2tvg fork](https://github.com/gro-a-tog/svg2tvg) that depends on it. It is
+upstream commit 415320b with only the changes that Zig master needs, such as
+`std.ArrayList` in place of the removed `std.ArrayListUnmanaged`. It is tested
+with Zig 0.18.0-dev.1727+dc7c69682, the minimum version in `build.zig.zon`.
+The library and its tests build, but the programs in `examples/` do not,
+because they call `std.process.argsAlloc`, which Zig master removed. Fetch the
+`zig-master` branch: `zig fetch --save git+https://github.com/gro-a-tog/xml#zig-master`.
 
 zig-xml is an XML library for Zig, currently supporting Zig 0.15.0 and the
 latest master at the time of writing.
